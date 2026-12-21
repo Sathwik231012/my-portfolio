@@ -6,13 +6,20 @@ import TechLogo from "../ui/TechLogo";
 function Illustration({ id }: { id: (typeof PROJECTS)[number]["id"] }) {
   const trip = id === "travel";
   const movies = id === "movies";
+  const exchange = id === "skillexchange";
   return (
     <figure className="illustration">
       <figcaption>Illustrative UI</figcaption>
       <div className="mini-window">
         <div className="mini-chrome">● ● ●</div>
-        <strong>{trip ? "Travel Trip" : movies ? "Movies App" : "Classroom monitoring"}</strong>
-        {movies ? (
+        <strong>{exchange ? "SkillExchange" : trip ? "Travel Trip" : movies ? "Movies App" : "Classroom monitoring"}</strong>
+        {exchange ? (
+          <>
+            <div className="mini-field">Teaching skills ↔ Learning interests</div>
+            <div className="mini-field">Skill assessment · Match</div>
+            <div className="mini-field">Scheduled video session</div>
+          </>
+        ) : movies ? (
           <>
             <div className="mini-field">Search by title</div>
             <div className="camera" aria-hidden="true">

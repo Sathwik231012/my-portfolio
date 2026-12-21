@@ -53,8 +53,25 @@ export const SKILL_GROUPS = {
 
 export const PROJECTS = [
   {
-    id: "classroom",
+    id: "skillexchange",
     index: "01",
+    kicker: "Peer-to-Peer Learning",
+    title: "SkillExchange",
+    description:
+      "A full-stack platform where members exchange verified skills without money and learn from one another through scheduled sessions.",
+    features: [
+      "Skill assessments and reciprocal member matching",
+      "Exchange requests and scheduled WebRTC video sessions",
+      "AI-assisted audio moderation and participant reporting",
+      "Role-based administration and verification workflows",
+    ],
+    tech: ["React.js", "Vite", "Java", "Spring Boot", "MariaDB", "WebRTC", "Transformers.js"],
+    live: "https://skillexchange-one.vercel.app/",
+    github: "https://github.com/Sathwik231012/SkillExchange",
+  },
+  {
+    id: "classroom",
+    index: "02",
     kicker: "AI & Computer Vision",
     title: "Smart Classroom Monitoring System using AI & Computer Vision",
     description:
@@ -80,7 +97,7 @@ export const PROJECTS = [
   },
   {
     id: "movies",
-    index: "02",
+    index: "03",
     kicker: "Movie Discovery",
     title: "Movies App",
     description: "A responsive React app for browsing movies, searching by title, and exploring movie details.",
@@ -96,7 +113,7 @@ export const PROJECTS = [
   },
   {
     id: "travel",
-    index: "03",
+    index: "04",
     kicker: "Multi-Step Trip Booking App",
     title: "Travel Trip",
     description:
