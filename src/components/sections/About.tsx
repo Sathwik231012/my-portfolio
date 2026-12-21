@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { EDUCATION, PROFILE } from "../../lib/data";
+import { EDUCATION, PROFILE, PROJECTS } from "../../lib/data";
 import { prefersReducedMotion } from "../../lib/hooks";
 import Heading from "../ui/Heading";
 export default function About() {
@@ -33,7 +33,7 @@ export default function About() {
   return (
     <>
       <style>{`@layer components {
-.about{display:grid;grid-template-columns:minmax(0,1fr) 320px minmax(0,1fr);gap:clamp(22px,3vw,50px);align-items:center}.about p,.path p,.project p{color:var(--ink-2);line-height:1.65}.about .secondary{font-size:.92rem;margin:16px 0 22px}.about .actions{gap:16px}.lanyard{transform-origin:top center;transform:rotate(var(--swing,0deg));display:grid;justify-items:center}.strap{background:#333;color:#eee;width:30px;height:56px;overflow:hidden;display:grid;place-items:center}.strap span{writing-mode:vertical-rl;white-space:nowrap;font:9px var(--mono);animation:strap 12s linear infinite}.clip{width:16px;height:24px;border:4px solid #999;border-radius:8px;z-index:1;margin-block:-4px}.idcard{width:min(300px,100%);height:404px;perspective:1000px;animation:sway 5s ease-in-out infinite;transform-origin:top}.faces,.face{display:flex;position:absolute;inset:0;border-radius:22px}.faces{transform-style:preserve-3d;transition:transform .65s var(--ease)}.faces.turn,.back{transform:rotateY(180deg)}.face{backface-visibility:hidden;background:white;box-shadow:0 18px 45px #1111,inset 0 0 0 1px var(--line);align-items:center;flex-direction:column;overflow:hidden;font-size:.87rem}.idband{display:flex;align-items:center;justify-content:space-between;width:100%;padding:10px 20px;background:#171717;color:white;font: .73rem var(--mono);letter-spacing:.12em}.front img{margin:13px 0 8px;border-radius:14px;object-fit:cover;filter:grayscale(1);box-shadow:0 0 0 3px #e0dedb;transition:transform .4s}.front:hover img{transform:scale(1.025)}.face strong{font-size:1.45rem;letter-spacing:-.04em}.idrow,.barrow{display:flex;align-items:center;justify-content:space-between;width:85%;border-top:1px solid var(--line);padding-block:5px}.idrow:first-of-type{margin-top:4px}.barrow i{width:29px;height:29px;border-radius:50%;background:#ddd;font:italic 14px/29px var(--serif)}.back{gap:14px}.back em{margin-top:auto}.back small{padding:0 8px 18px}.facts h3{font-size:1.6rem}.facts dl>div{border-bottom:1px solid var(--line);padding:10px 0}.facts dt,.secondary{color:var(--mute)}.facts dd{margin:0;font-weight:550}.facts blockquote{margin-top:22px;font:italic 1.65rem/1.1 var(--serif)}
+.about{display:grid;grid-template-columns:minmax(0,1fr) 320px minmax(0,1fr);gap:clamp(22px,3vw,50px);align-items:center}.about p,.path p,.project p{color:var(--ink-2);line-height:1.65}.about .secondary{font-size:.92rem;margin:16px 0 22px}.about .actions{gap:16px}.lanyard{transform-origin:top center;transform:rotate(var(--swing,0deg));display:grid;justify-items:center}.strap{background:#333;color:#eee;width:30px;height:56px;overflow:hidden;display:grid;place-items:center}.strap span{writing-mode:vertical-rl;white-space:nowrap;font:9px var(--mono);animation:strap 12s linear infinite}.clip{width:16px;height:24px;border:4px solid #999;border-radius:8px;z-index:1;margin-block:-4px}.idcard{width:min(300px,100%);height:404px;perspective:1000px;animation:sway 5s ease-in-out infinite;transform-origin:top}.faces,.face{display:flex;position:absolute;inset:0;border-radius:22px}.faces{transform-style:preserve-3d;transition:transform .65s var(--ease)}.faces.turn,.back{transform:rotateY(180deg)}.face{backface-visibility:hidden;background:white;box-shadow:0 18px 45px #1111,inset 0 0 0 1px var(--line);align-items:center;flex-direction:column;overflow:hidden;font-size:.87rem}.idband{display:flex;align-items:center;justify-content:space-between;width:100%;padding:10px 20px;background:#171717;color:white;font: .73rem var(--mono);letter-spacing:.12em}.front img{margin:13px 0 8px;border-radius:14px;object-fit:cover;filter:grayscale(1);box-shadow:0 0 0 3px #e0dedb;transition:transform .4s}.front:hover img{transform:scale(1.025)}.face strong{font-size:1.45rem;letter-spacing:-.04em}.idrow,.barrow{display:flex;align-items:center;justify-content:space-between;width:85%;border-top:1px solid var(--line);padding-block:5px}.idrow:first-of-type{margin-top:4px}.barrow i{width:29px;height:29px;border-radius:50%;background:#ddd;font:italic 14px/29px var(--serif)}.back{gap:11px}.id-projects{display:grid;gap:5px;text-align:center;width:85%;font-size:.85rem;line-height:1.35}.back em{margin-top:auto}.back small{padding:0 8px 18px}.facts h3{font-size:1.6rem}.facts dl>div{border-bottom:1px solid var(--line);padding:10px 0}.facts dt,.secondary{color:var(--mute)}.facts dd{margin:0;font-weight:550}.facts blockquote{margin-top:22px;font:italic 1.65rem/1.1 var(--serif)}
 }`}</style>
       <section id="about" tabIndex={-1} className="wrap section about">
         <div>
@@ -115,8 +115,13 @@ export default function About() {
                 <strong>{PROFILE.role}</strong>
                 <span>{degree.title}</span>
                 <span>{degree.detail}</span>
-                <span>Smart Classroom Monitoring System</span>
-                <span>Travel Trip</span>
+                <span className="id-projects">
+                  {PROJECTS.map((project) => (
+                    <span key={project.id}>
+                      {project.index} · {project.id === "classroom" ? "ClassVision AI" : project.title}
+                    </span>
+                  ))}
+                </span>
                 <em>{PROFILE.name}</em>
                 <small>If found, say hello · {PROFILE.email}</small>
               </span>

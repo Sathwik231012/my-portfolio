@@ -93,7 +93,8 @@ export const PROJECTS = [
       "HTML",
       "CSS",
     ],
-    live: "https://classvisionai-showcase.vercel.app/",
+    live: "https://classvisionai-showcase.vercel.app/full/app.html",
+    github: "https://github.com/Sathwik231012/ClassVisionAI",
   },
   {
     id: "movies",
@@ -126,6 +127,7 @@ export const PROJECTS = [
     ],
     tech: ["React.js", "JavaScript", "HTML", "CSS", "Vite"],
     live: "https://travel-trip-eta.vercel.app/",
+    github: "https://github.com/Sathwik231012/travel-trip",
   },
 ] as const;
 

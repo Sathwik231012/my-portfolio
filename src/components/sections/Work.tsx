@@ -113,7 +113,9 @@ export default function Work() {
                     <a className="pill dark" href={p.live}>
                       View live demo ↗
                     </a>
-                    {"github" in p && <a className="pill" href={p.github}>GitHub ↗</a>}
+                    <a className="pill" href={p.github}>
+                      GitHub ↗
+                    </a>
                   </div>
                   <Illustration id={p.id} />
                 </div>
